@@ -1,6 +1,6 @@
 FROM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS builder
 
-ARG DERP_VERSION=v1.104.7
+ARG DERP_VERSION=v1.106.4
 # go install from the module proxy carries no VCS info, so without the stamps
 # tailscale's version.Long() reports "<version>-ERR-BuildInfo". These are the
 # same stamps tailscale's build_dist.sh sets. Symbols stay in (no -s -w):
@@ -9,7 +9,7 @@ RUN CGO_ENABLED=0 go install -trimpath \
     -ldflags "-X tailscale.com/version.longStamp=${DERP_VERSION#v} -X tailscale.com/version.shortStamp=${DERP_VERSION#v}" \
     tailscale.com/cmd/derper@${DERP_VERSION}
 
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 WORKDIR /app
 
 # apk upgrade first: the digest-pinned base can lag Alpine package fixes, and
